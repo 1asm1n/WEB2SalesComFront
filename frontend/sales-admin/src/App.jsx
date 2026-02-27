@@ -6,6 +6,7 @@ import {
     createSale,
     updateSale,
 } from "./services/api";
+import "./App.css";
 
 export default function App() {
     const [events, setEvents] = useState([]);
@@ -29,11 +30,11 @@ export default function App() {
         status: "EM_ABERTO",
     });
 
-    async function refreshAll() {
+    const refreshAll = async () => {
         const [ev, sa] = await Promise.all([listEvents(), listSales()]);
         setEvents(ev || []);
         setSales(sa || []);
-    }
+    };
 
     useEffect(() => {
         refreshAll().catch((e) => {
@@ -42,7 +43,7 @@ export default function App() {
         });
     }, []);
 
-    async function handleCreateEvent(e) {
+    const handleCreateEvent = async (e) => {
         e.preventDefault();
         setMsg("");
 
@@ -75,9 +76,9 @@ export default function App() {
             console.error(e2);
             setMsg("❌ Falhou ao cadastrar evento: " + e2.message);
         }
-    }
+    };
 
-    async function handleCreateSale(e) {
+    const handleCreateSale = async (e) => {
         e.preventDefault();
         setMsg("");
 
@@ -111,9 +112,9 @@ export default function App() {
             console.error(e2);
             setMsg("❌ Falhou ao cadastrar venda: " + e2.message);
         }
-    }
+    };
 
-    async function handleChangeStatus(sale, newStatus) {
+    const handleChangeStatus = async (sale, newStatus) => {
         setMsg("");
 
         try {
@@ -127,171 +128,264 @@ export default function App() {
             console.error(e2);
             setMsg("❌ Falhou ao atualizar status: " + e2.message);
         }
-    }
+    };
 
     return (
-        <div style={{ maxWidth: 900, margin: "0 auto", fontFamily: "Arial" }}>
-            <h1>Admin - Sistema de Ingressos</h1>
+        <div className="app">
+            <header className="app-header">
+                <h1>Admin - Sistema de Ingressos</h1>
+                <p className="app-subtitle">
+                    Gerencie eventos e vendas em uma interface mais leve e moderna.
+                </p>
+            </header>
 
-            <div style={{ padding: 10, marginBottom: 10 }}>
-                {msg && <b>{msg}</b>}
-            </div>
+            {msg && <div className="app-message">{msg}</div>}
 
-            <button onClick={() => refreshAll().catch((e) => setMsg(e.message))}>
-                Recarregar listas
-            </button>
-
-            <hr />
-
-            <h2>1) Cadastro de Eventos (CREATE)</h2>
-
-            <form onSubmit={handleCreateEvent} style={{ display: "grid", gap: 8 }}>
-                <input
-                    placeholder="Tipo (Show, Palestra...)"
-                    value={eventForm.type}
-                    onChange={(e) => setEventForm({ ...eventForm, type: e.target.value })}
-                />
-
-                <input
-                    placeholder="Descrição"
-                    value={eventForm.description}
-                    onChange={(e) =>
-                        setEventForm({ ...eventForm, description: e.target.value })
-                    }
-                />
-
-                <input
-                    placeholder="Data/hora (YYYY-MM-DDTHH:MM:SS)"
-                    value={eventForm.eventDateTime}
-                    onChange={(e) =>
-                        setEventForm({ ...eventForm, eventDateTime: e.target.value })
-                    }
-                />
-
-                <input
-                    placeholder="Início vendas (YYYY-MM-DDTHH:MM:SS)"
-                    value={eventForm.salesStart}
-                    onChange={(e) =>
-                        setEventForm({ ...eventForm, salesStart: e.target.value })
-                    }
-                />
-
-                <input
-                    placeholder="Fim vendas (YYYY-MM-DDTHH:MM:SS)"
-                    value={eventForm.salesEnd}
-                    onChange={(e) =>
-                        setEventForm({ ...eventForm, salesEnd: e.target.value })
-                    }
-                />
-
-                <input
-                    type="number"
-                    placeholder="Preço"
-                    value={eventForm.ticketPrice}
-                    onChange={(e) =>
-                        setEventForm({ ...eventForm, ticketPrice: Number(e.target.value) })
-                    }
-                />
-
-                <button type="submit">Cadastrar Evento</button>
-            </form>
-
-            <hr />
-
-            <h2>2) Lista de Vendas</h2>
-
-            {sales.length === 0 ? (
-                <div>Nenhuma venda cadastrada.</div>
-            ) : (
-                sales.map((s) => (
-                    <div
-                        key={s.id}
-                        style={{
-                            border: "1px solid #ccc",
-                            padding: 10,
-                            marginBottom: 10,
-                            borderRadius: 8,
-                        }}
-                    >
-                        <div>
-                            <b>ID:</b> {s.id}
-                        </div>
-                        <div>
-                            <b>Status:</b> {s.status}
-                        </div>
-                        <div>
-                            <b>Quantidade:</b> {s.quantity}
-                        </div>
-                        <div>
-                            <b>Evento ID:</b> {s.event?.id}
-                        </div>
-
-                        <div style={{ marginTop: 8, display: "flex", gap: 8 }}>
-                            <button onClick={() => handleChangeStatus(s, "EM_ABERTO")}>
-                                Em Aberto
-                            </button>
-                            <button onClick={() => handleChangeStatus(s, "PAGO")}>
-                                Pago
-                            </button>
-                            <button onClick={() => handleChangeStatus(s, "CANCELADO")}>
-                                Cancelado
-                            </button>
-                        </div>
-                    </div>
-                ))
-            )}
-
-            <hr />
-
-            <h2>3) Cadastro de Venda</h2>
-
-            <form onSubmit={handleCreateSale} style={{ display: "grid", gap: 8 }}>
-                <select
-                    value={saleForm.eventId || ""}
-                    onChange={(e) =>
-                        setSaleForm({ ...saleForm, eventId: Number(e.target.value) })
+            <div className="app-actions">
+                <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() =>
+                        refreshAll().catch((e) => {
+                            console.error(e);
+                            setMsg(e.message);
+                        })
                     }
                 >
-                    <option value="">Selecione um evento</option>
-                    {events.map((ev) => (
-                        <option key={ev.id} value={ev.id}>
-                            {ev.id} - {ev.description}
-                        </option>
-                    ))}
-                </select>
+                    Recarregar listas
+                </button>
+            </div>
 
-                <input
-                    placeholder="User ID (se existir no modelo)"
-                    value={saleForm.userId}
-                    onChange={(e) => setSaleForm({ ...saleForm, userId: e.target.value })}
-                />
+            <main className="app-content">
+                <section className="section-card">
+                    <h2>1) Cadastro de Eventos</h2>
 
-                <input
-                    type="number"
-                    min="1"
-                    value={saleForm.quantity}
-                    onChange={(e) =>
-                        setSaleForm({ ...saleForm, quantity: Number(e.target.value) })
-                    }
-                />
+                    <form onSubmit={handleCreateEvent} className="form-grid">
+                        <label className="form-field">
+                            <span>Tipo</span>
+                            <input
+                                placeholder="Show, Palestra..."
+                                value={eventForm.type}
+                                onChange={(e) =>
+                                    setEventForm({ ...eventForm, type: e.target.value })
+                                }
+                            />
+                        </label>
 
-                <button type="submit">Cadastrar Venda</button>
-            </form>
+                        <label className="form-field">
+                            <span>Descrição</span>
+                            <input
+                                placeholder="Descrição do evento"
+                                value={eventForm.description}
+                                onChange={(e) =>
+                                    setEventForm({
+                                        ...eventForm,
+                                        description: e.target.value,
+                                    })
+                                }
+                            />
+                        </label>
 
-            <hr />
+                        <label className="form-field">
+                            <span>Data e hora</span>
+                            <input
+                                placeholder="YYYY-MM-DDTHH:MM:SS"
+                                value={eventForm.eventDateTime}
+                                onChange={(e) =>
+                                    setEventForm({
+                                        ...eventForm,
+                                        eventDateTime: e.target.value,
+                                    })
+                                }
+                            />
+                        </label>
 
-            <h2>Eventos carregados</h2>
-            {events.length === 0 ? (
-                <div>Nenhum evento cadastrado.</div>
-            ) : (
-                <ul>
-                    {events.map((ev) => (
-                        <li key={ev.id}>
-                            {ev.id} - {ev.type} - {ev.description}
-                        </li>
-                    ))}
-                </ul>
-            )}
+                        <label className="form-field">
+                            <span>Início das vendas</span>
+                            <input
+                                placeholder="YYYY-MM-DDTHH:MM:SS"
+                                value={eventForm.salesStart}
+                                onChange={(e) =>
+                                    setEventForm({
+                                        ...eventForm,
+                                        salesStart: e.target.value,
+                                    })
+                                }
+                            />
+                        </label>
+
+                        <label className="form-field">
+                            <span>Fim das vendas</span>
+                            <input
+                                placeholder="YYYY-MM-DDTHH:MM:SS"
+                                value={eventForm.salesEnd}
+                                onChange={(e) =>
+                                    setEventForm({
+                                        ...eventForm,
+                                        salesEnd: e.target.value,
+                                    })
+                                }
+                            />
+                        </label>
+
+                        <label className="form-field">
+                            <span>Preço do ingresso</span>
+                            <input
+                                type="number"
+                                placeholder="R$ 0,00"
+                                value={eventForm.ticketPrice}
+                                onChange={(e) =>
+                                    setEventForm({
+                                        ...eventForm,
+                                        ticketPrice: Number(e.target.value),
+                                    })
+                                }
+                            />
+                        </label>
+
+                        <div className="form-actions">
+                            <button type="submit" className="btn btn-primary">
+                                Cadastrar Evento
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <section className="section-card">
+                    <h2>2) Lista de Vendas</h2>
+
+                    {sales.length === 0 ? (
+                        <p className="empty-text">Nenhuma venda cadastrada.</p>
+                    ) : (
+                        <div className="sales-list">
+                            {sales.map((s) => (
+                                <article key={s.id} className="sale-card">
+                                    <div className="sale-info">
+                                        <div>
+                                            <strong>ID:</strong> {s.id}
+                                        </div>
+                                        <div>
+                                            <strong>Status:</strong> {s.status}
+                                        </div>
+                                        <div>
+                                            <strong>Quantidade:</strong> {s.quantity}
+                                        </div>
+                                        <div>
+                                            <strong>Evento ID:</strong> {s.event?.id}
+                                        </div>
+                                    </div>
+
+                                    <div className="sale-actions">
+                                        <button
+                                            type="button"
+                                            className="btn btn-status-open"
+                                            onClick={() => handleChangeStatus(s, "EM_ABERTO")}
+                                        >
+                                            Em Aberto
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="btn btn-status-paid"
+                                            onClick={() => handleChangeStatus(s, "PAGO")}
+                                        >
+                                            Pago
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="btn btn-status-cancelled"
+                                            onClick={() =>
+                                                handleChangeStatus(s, "CANCELADO")
+                                            }
+                                        >
+                                            Cancelado
+                                        </button>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    )}
+                </section>
+
+                <section className="section-card">
+                    <h2>3) Cadastro de Venda</h2>
+
+                    <form onSubmit={handleCreateSale} className="form-grid">
+                        <label className="form-field">
+                            <span>Evento</span>
+                            <select
+                                value={saleForm.eventId || ""}
+                                onChange={(e) =>
+                                    setSaleForm({
+                                        ...saleForm,
+                                        eventId: Number(e.target.value),
+                                    })
+                                }
+                            >
+                                <option value="">Selecione um evento</option>
+                                {events.map((ev) => (
+                                    <option key={ev.id} value={ev.id}>
+                                        {ev.id} - {ev.description}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+
+                        <label className="form-field">
+                            <span>User ID</span>
+                            <input
+                                placeholder="User ID (se existir no modelo)"
+                                value={saleForm.userId}
+                                onChange={(e) =>
+                                    setSaleForm({
+                                        ...saleForm,
+                                        userId: e.target.value,
+                                    })
+                                }
+                            />
+                        </label>
+
+                        <label className="form-field">
+                            <span>Quantidade</span>
+                            <input
+                                type="number"
+                                min="1"
+                                value={saleForm.quantity}
+                                onChange={(e) =>
+                                    setSaleForm({
+                                        ...saleForm,
+                                        quantity: Number(e.target.value),
+                                    })
+                                }
+                            />
+                        </label>
+
+                        <div className="form-actions">
+                            <button type="submit" className="btn btn-primary">
+                                Cadastrar Venda
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <section className="section-card">
+                    <h2>Eventos carregados</h2>
+                    {events.length === 0 ? (
+                        <p className="empty-text">Nenhum evento cadastrado.</p>
+                    ) : (
+                        <ul className="events-list">
+                            {events.map((ev) => (
+                                <li key={ev.id}>
+                                    <span className="event-id">#{ev.id}</span>
+                                    <span className="event-type">{ev.type}</span>
+                                    <span className="event-description">
+                                        {ev.description}
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </section>
+            </main>
         </div>
     );
 }

@@ -1,0 +1,47 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.11)
+
+2026-02-27T07:25:47.413-03:00  INFO 25220 --- [           main] b.e.ufop.web.gateway.GatewayApplication  : Starting GatewayApplication using Java 17.0.11 with PID 25220 (C:\Users\Iasmin Ghirlinzone\IdeaProjects\sales\gateway\target\classes started by Iasmin Ghirlinzone in C:\Users\Iasmin Ghirlinzone\IdeaProjects\sales\gateway)
+2026-02-27T07:25:47.423-03:00  INFO 25220 --- [           main] b.e.ufop.web.gateway.GatewayApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-02-27T07:25:48.725-03:00  INFO 25220 --- [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=ab3adfff-a0d8-3ac0-a110-f341d4005d4e
+2026-02-27T07:25:49.776-03:00  WARN 25220 --- [           main] GatewayClassPathWarningAutoConfiguration : 
+
+**********************************************************
+
+The artifact spring-cloud-gateway-server is deprecated. It will be removed in the next major release. Please add spring-cloud-gateway-server-webflux dependency.
+
+**********************************************************
+
+
+2026-02-27T07:25:51.058-03:00  INFO 25220 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-02-27T07:25:51.099-03:00  INFO 25220 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-02-27T07:25:51.101-03:00  INFO 25220 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-02-27T07:25:51.101-03:00  INFO 25220 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-02-27T07:25:51.101-03:00  INFO 25220 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-02-27T07:25:51.101-03:00  INFO 25220 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-02-27T07:25:51.101-03:00  INFO 25220 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-02-27T07:25:51.101-03:00  INFO 25220 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-02-27T07:25:51.107-03:00  INFO 25220 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-02-27T07:25:51.108-03:00  INFO 25220 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-02-27T07:25:51.109-03:00  INFO 25220 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-02-27T07:25:51.109-03:00  INFO 25220 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-02-27T07:25:51.109-03:00  INFO 25220 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-02-27T07:25:51.109-03:00  INFO 25220 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-02-27T07:25:51.769-03:00  WARN 25220 --- [           main] s.w.s.StarterDeprecatedAutoConfiguration : 
+
+**********************************************************
+
+spring-cloud-starter-gateway is deprecated. It will be removed in the next major release. Please use spring-cloud-starter-gateway-server-webflux instead.
+
+**********************************************************
+
+
+2026-02-27T07:25:52.217-03:00  INFO 25220 --- [           main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 8080 (http)
+2026-02-27T07:25:52.809-03:00  INFO 25220 --- [           main] b.e.ufop.web.gateway.GatewayApplication  : Started GatewayApplication in 6.173 seconds (process running for 6.98)

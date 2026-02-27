@@ -8,6 +8,7 @@ class SalesApplicationTests {
 
     @Test
     void contextLoads() {
+        // intencionalmente  vazio
     }
 
 }

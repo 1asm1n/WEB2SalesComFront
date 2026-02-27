@@ -1,50 +1,53 @@
-const BASE = "http://localhost:8080";
+const BASE_URL = "http://localhost:8080";
+const JSON_HEADERS = { "Content-Type": "application/json" };
 
-async function handleResponse(r) {
-    const text = await r.text();
+const readBody = async (response) => {
+    const text = await response.text();
+    return text;
+};
 
-    if (r.ok) {
-        // pode vir JSON ou vazio
-        return text ? JSON.parse(text) : null;
+const parseJsonMaybe = (text) => {
+    // pode  vir JSON ou vazio (ou algum texto simples)
+    if (!text) return null;
+    return JSON.parse(text);
+};
+
+const handleResponse = async (response) => {
+    const text = await readBody(response);
+
+    if (response.ok) {
+        return parseJsonMaybe(text);
     }
 
-    // erro: tenta mostrar algo útil
-    throw new Error(`HTTP ${r.status} - ${text || r.statusText}`);
-}
+    throw new Error(`HTTP ${response.status} - ${text || response.statusText}`);
+};
 
-export async function listEvents() {
-    const r = await fetch(`${BASE}/events`);
-    return handleResponse(r);
-}
+const request = async (path, options) => {
+    const response = await fetch(`${BASE_URL}${path}`, options);
+    return handleResponse(response);
+};
 
-export async function createEvent(event) {
-    const r = await fetch(`${BASE}/events`, {
+export const listEvents = async () => request("/events");
+
+export const createEvent = async (event) =>
+    request("/events", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: JSON_HEADERS,
         body: JSON.stringify(event),
     });
-    return handleResponse(r);
-}
 
-export async function listSales() {
-    const r = await fetch(`${BASE}/sales`);
-    return handleResponse(r);
-}
+export const listSales = async () => request("/sales");
 
-export async function createSale(sale) {
-    const r = await fetch(`${BASE}/sales`, {
+export const createSale = async (sale) =>
+    request("/sales", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: JSON_HEADERS,
         body: JSON.stringify(sale),
     });
-    return handleResponse(r);
-}
 
-export async function updateSale(id, sale) {
-    const r = await fetch(`${BASE}/sales/${id}`, {
+export const updateSale = async (id, sale) =>
+    request(`/sales/${id}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: JSON_HEADERS,
         body: JSON.stringify(sale),
     });
-    return handleResponse(r);
-}
